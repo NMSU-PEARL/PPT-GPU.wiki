@@ -48,12 +48,8 @@ Assuming you have all the SW & HW (dependencies)[https://github.com/NMSU-PEARL/P
 5. **Running the simulations**   
 
   * Navigate to the home PPT-GPU directory
-    
-    ```
-    
-    ``` 
   
-    For example, running 2mm application on TITANV with sass traces. Assuming that 2mm path is *"/home/test/Workloads/2mm"*
+    For example, running a 2mm application on TITAN V with sass traces. Assuming that 2mm path is *"/home/test/Workloads/2mm"*
     ```
     mpiexec -n 2 python ppt.py --app /home/test/Workloads/2mm/ --sass --config TITANV --granularity 2 
     ```
@@ -66,3 +62,5 @@ Assuming you have all the SW & HW (dependencies)[https://github.com/NMSU-PEARL/P
     
     **Kernels are ordered in the *app_config.py* file. Please refer to the file to know the information of kernels and the orders**   
   
+
+### (A) Using Docker
