@@ -1,0 +1,34 @@
+## Welcome to the PPT-GPU docker wiki!
+
+
+### Docker images are available at: https://hub.docker.com/repository/docker/yarafa/ppt-gpu
+
+There are two types of images:    
+1. ***traces***, to extract/collect the instructions traces
+2. ***simulation***, to run the PPT-GPU on the extracted traces
+
+### Trace extraction
+
+**_We are still working on the LLVM image for PTX trace extraction. The below is for SASS/memory traces only_**
+
+
+1. pull the image with the correct Cuda version you want to use (currently we support Cuda 11.0 and 10.2 versions) 
+    ```
+    docker pull yarafa/ppt-gpu:traces-cuda11.0
+    ```
+
+2. Follow the instructions in [trace-extraction](https://github.com/NMSU-PEARL/PPT-GPU/blob/main/ppt-gpu-trace-extraction.sh) script to extract and collect the traces for any GPU application. The script is simple. It accepts the app/workload executable path, PPT-GPU tool path, and the docker image as arguments and extracts the traces for you.
+   ```
+   ppt-gpu-trace-extraction.sh --help
+   ```
+
+
+### Simulations
+
+1. pull the simulation-latest image. The image has the correct MPICH installed along with other dependencies.  
+    ```
+    docker pull yarafa/ppt-gpu:simulation-latest
+    ```
+
+
+
