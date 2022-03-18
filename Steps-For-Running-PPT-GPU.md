@@ -15,39 +15,39 @@
 
 ## Steps of running:
 
-### (A) Not Using Docker
+### (A) Using your Linux OS (not using Docker)
 
 Assuming you have all the SW & HW (dependencies)[https://github.com/NMSU-PEARL/PPT-GPU/wiki/SW-&-HW-Dependencies] installed
 
 1. **Configure & Update MPI path**   
-    * In *simian.py*, update ***defaultMpichLibName*** with the libmpich.so
+    * Update _**defaultMpichLibName**_ with the correct libmpich.so path in the [simian.py](https://github.com/NMSU-PEARL/PPT-GPU/blob/main/simian.py) file
    
-2. **Extract the traces of the application**
-    * Go to ***tracing_tool*** folder and follow the instructions in the Readme file to build the tracing tool files
-    * For example, to get the traces for a certain application you have to call the tracer.so file that was built from the ***tracing_tool*** before running the application:   
+2. **Extract the traces of the application**   
+
+    a. _SASS/memory traces:_
+    * Navigate to [_**tracing_tool**_](https://github.com/NMSU-PEARL/PPT-GPU/tree/main/tracing_tool) directory and follow the instructions in the Readme file to build the tool
+    * To get the traces for a certain application you have preload the **tracer.so** file as a shared library while running the application:   
      
       ```
       LD_PRELOAD=~/PPT-GPU/tracing_tool/tracer.so ./app.out
       ```
     
-    * You can also extract the PTX traces using the ***llvm_tool*** for the PTX option.
+    b. _PTX traces:_
     
-      * Go to ***llvm_tool*** folder follow the instructions in the Readme file to build the llvm_tool 
-      * (1) you need to recompile the application using llvm and clang++ compiler option, (2) execute and run the application normally 
-      * There will be a ***PTX_traces*** directory that has per kernel ".ptx" traces just like the ***sass_traces***
-  
+      *  Navigate to [_**llvm_tool**_](https://github.com/NMSU-PEARL/PPT-GPU/tree/main/llvm_tool) directory and follow the instructions in the Readme file to build the tool 
+      * (1) you need to recompile the application using llvm and clang++ compiler option, (2) execute and run the application normally as you are executing it on the GPU HW 
  
 3. **Build the Reuse Distance tool**
 
    * Navigate to the [_**reuse_distance_tool**_](https://github.com/NMSU-PEARL/PPT-GPU/tree/main/reuse_distance_tool) and follow the instructions in the Readme file to build the tool
 
-4. **Modeling the correct GPU configurations**  
+4. **Model the correct GPU configurations**  
 
    The (hardware)[https://github.com/NMSU-PEARL/PPT-GPU/tree/main/hardware] directory has examples of multiple hardware configurations. You can choose to model one of these or define your own in a new file. You can also define the ISA latencies numbers, and the compute capability configurations inside [_**hardware/ISA**_](https://github.com/NMSU-PEARL/PPT-GPU/tree/main/hardware/ISA ) and [_**hardware/compute_capability**_](https://github.com/NMSU-PEARL/PPT-GPU/tree/main/hardware/compute_capability), respectively 
 
-5. **Running the simulations**   
+5. **Run the simulations**   
 
-  * Navigate to the home PPT-GPU directory
+  * Navigate to PPT-GPU home directory
   
     For example, running a 2mm application on TITAN V with sass traces. Assuming that 2mm path is *"/home/test/Workloads/2mm"*
     ```
@@ -63,6 +63,24 @@ Assuming you have all the SW & HW (dependencies)[https://github.com/NMSU-PEARL/P
     **Kernels are ordered in the *app_config.py* file. Please refer to the file to know the information of kernels and the orders**   
   
 
+<br />
 
+### (B) Using our pre-configured [Docker Images](https://github.com/NMSU-PEARL/PPT-GPU/wiki/Docker-Images-and-Usage)
 
-### (B) Using Docker
+1. **Extract the traces of the application**
+    
+    See to [Docker-Images-and-Usage#trace-extraction](https://github.com/NMSU-PEARL/PPT-GPU/wiki/Docker-Images-and-Usage#trace-extraction) and follow the instructions there
+
+2. **Build the Reuse Distance tool**
+
+   * Navigate to the [_**reuse_distance_tool**_](https://github.com/NMSU-PEARL/PPT-GPU/tree/main/reuse_distance_tool)
+     ```
+     cd PPT-GPU/reuse_distance_tool
+     ```
+   * build the tool with docker:
+      ```
+      UUID=$(id -u) GID=$(id -g); docker run --user $UUID:$GID --rm -v $(pwd):$(pwd) -w $(pwd) yarafa/ppt-gpu:simulation-latest make clean && make
+      ``` 
+3. **Run the simulations**
+    
+     See [Docker-Images-and-Usage#simulations](https://github.com/NMSU-PEARL/PPT-GPU/wiki/Docker-Images-and-Usage#simulations) and follow the instructions there
