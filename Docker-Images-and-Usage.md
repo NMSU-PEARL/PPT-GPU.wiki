@@ -18,16 +18,19 @@ There are two types of images:
     docker pull yarafa/ppt-gpu:traces-cuda11.0
     ```
 
-2. Build the (tracing_tool)[https://github.com/NMSU-PEARL/PPT-GPU/tree/main/tracing_tool] using docker
-    ```
-   cd PPT-GPU/tracing_tool
-    ```
-   a. Setup **ARCH** variable in the Makefile 
+2. Build the [tracing_tool](https://github.com/NMSU-PEARL/PPT-GPU/tree/main/tracing_tool) using docker   
+
+   a. Navigate to the tracing_tool directory
+     ```
+     cd PPT-GPU/tracing_tool
+     ```
+
+   b. Set **ARCH** variable in the Makefile to point to the underlying GPU architecture correctly
    
    b. Build the tool 
-     ```
-   UUID=$(id-u) GID=(id -g); docker run --uder $UUID:$GID --rm -v $(pwd)$(pwd) -w $(pwd) yarafa/ppt-gpu:traces-cuda11.0 make clean && make
-   ```
+      ```
+      UUID=$(id-u) GID=(id -g); docker run --uder $UUID:$GID --rm -v $(pwd)$(pwd) -w $(pwd) yarafa/ppt-gpu:traces-cuda11.0 make clean && make
+      ```
 
 3. Follow the instructions in [ppt-gpu-trace-extraction.sh](https://github.com/NMSU-PEARL/PPT-GPU/blob/main/ppt-gpu-trace-extraction.sh) script to extract and collect the traces for any GPU application. The script is simple. It accepts the app/workload executable path, PPT-GPU tool path, and the docker image as arguments and extracts the traces for you.
    ```
