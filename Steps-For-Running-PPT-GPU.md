@@ -63,4 +63,4 @@ Assuming you have all the SW & HW (dependencies)[https://github.com/NMSU-PEARL/P
     **Kernels are ordered in the *app_config.py* file. Please refer to the file to know the information of kernels and the orders**   
   
 
-### (A) Using Docker
+### (B) Using Docker
