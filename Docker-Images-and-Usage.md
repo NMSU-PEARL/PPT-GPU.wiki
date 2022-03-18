@@ -7,11 +7,10 @@ There are two types of images:
 1. ***traces***, to extract/collect the instructions traces
 2. ***simulation***, to run the PPT-GPU on the extracted traces
 
-## 
 
 ### Trace extraction
 
-**_We are still working on the LLVM image for PTX trace extraction. The below is for SASS/memory traces only_**
+**_We are still working on the LLVM image for PTX trace extraction. The below is for SASS/memory traces only using the [tracing_tool](https://github.com/NMSU-PEARL/PPT-GPU/blob/main/tracing_tool)_**
 
 
 1. pull the image with the correct Cuda version you want to use (currently we support Cuda 11.0 and 10.2 versions) 
@@ -20,9 +19,14 @@ There are two types of images:
     ```
 
 2. Build the Tracing_tool using docker image
-   ```
+    ```
    cd PPT-GPU/tracing_tool
-   UUID=$(id-u) GID=(id -g); docker run --uder $UUID:$GID --rm -v $(pwd)$(pwd) -w $(pwd) yarafa/ppt-gpu:traces-cuda11.0
+    ```
+   a. Setup **ARCH** variable in the Makefile 
+   
+   b. Build the tool 
+     ```
+   UUID=$(id-u) GID=(id -g); docker run --uder $UUID:$GID --rm -v $(pwd)$(pwd) -w $(pwd) yarafa/ppt-gpu:traces-cuda11.0 make clean && make
    ```
 
 3. Follow the instructions in [trace-extraction](https://github.com/NMSU-PEARL/PPT-GPU/blob/main/ppt-gpu-trace-extraction.sh) script to extract and collect the traces for any GPU application. The script is simple. It accepts the app/workload executable path, PPT-GPU tool path, and the docker image as arguments and extracts the traces for you.
@@ -33,7 +37,8 @@ There are two types of images:
 
 ### Simulations
 
-1. pull the simulation-latest image. The image has the correct MPICH installed along with other dependencies.  
+1. pull the simulation-latest image. The image has the correct MPICH installed along with other dependencies
+ 
     ```
     docker pull yarafa/ppt-gpu:simulation-latest
     ```
