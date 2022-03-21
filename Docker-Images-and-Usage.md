@@ -33,7 +33,7 @@ There are two types of images:
    
    c. Build the tool 
       ```
-      UUID=$(id -u) GID=(id -g); docker run --uder $UUID:$GID --rm -v $(pwd)$(pwd) -w $(pwd) yarafa/ppt-gpu:traces-cuda11.0 make clean && make
+      UUID=$(id -u) GID=(id -g); docker run --user $UUID:$GID --rm -v $(pwd)$(pwd) -w $(pwd) yarafa/ppt-gpu:traces-cuda11.0 make clean && make
       ```
 
 3. Follow the instructions in [ppt-gpu-trace-extraction.sh](https://github.com/NMSU-PEARL/PPT-GPU/blob/main/scripts/ppt-gpu-trace-extraction.sh) script to extract and collect the traces for any GPU application. The script is simple. It accepts the app/workload executable path, PPT-GPU tool path, and the docker image as arguments and extracts the traces for you.
