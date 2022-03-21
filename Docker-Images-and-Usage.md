@@ -25,12 +25,13 @@ There are two types of images:
      cd PPT-GPU/tracing_tool
      ```
 
-   b. - Set **ARCH** variable in the Makefile to point to the underlying GPU architecture correctly
-      -  Set **NVCC_VER_REQ** variable in the Makefile to point to the nvcc version 
-             * if using yarafa/ppt-gpu:traces-cuda11.0 image --> NVCC_VER_REQ=11.0
-             * if using yarafa/ppt-gpu:traces-cuda10.2 image --> NVCC_VER_REQ=10.2
+   b. 
+      *  Set **ARCH** variable in the Makefile to point to the underlying GPU architecture correctly   
+      *   Set **NVCC_VER_REQ** variable in the Makefile to point to the nvcc version    
+             *  if using yarafa/ppt-gpu:traces-cuda11.0 image --> NVCC_VER_REQ=11.0   
+             *  if using yarafa/ppt-gpu:traces-cuda10.2 image --> NVCC_VER_REQ=10.2   
    
-   b. Build the tool 
+   c. Build the tool 
       ```
       UUID=$(id-u) GID=(id -g); docker run --uder $UUID:$GID --rm -v $(pwd)$(pwd) -w $(pwd) yarafa/ppt-gpu:traces-cuda11.0 make clean && make
       ```
